@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cyber-bg: #08090c;
+  --color-cyber-card: #111319;
+  --color-cyber-border: #1f2430;
+  --color-cyber-dark-border: #141822;
+  --color-cyber-glow: #10b981;
+  --color-cyber-accent: #8b5cf6;
+  --color-cyber-panel: #151923;
+  --color-cyber-success: #10b981;
+  --color-cyber-info: #06b6d4;
+  --color-cyber-warning: #f59e0b;
+  --color-cyber-danger: #ef4444;
+  --color-cyber-text: #e2e8f0;
+  --color-cyber-muted: #64748b;
+  
+  --font-mono: 'Orbitron', 'JetBrains Mono', 'Fira Code', monospace;
+  --font-sans: 'Inter', 'Outfit', sans-serif;
+  
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-glow-green: glowGreen 2s ease-in-out infinite alternate;
+  --animate-glow-blue: glowBlue 2s ease-in-out infinite alternate;
+  --animate-scanline: scanline 10s linear infinite;
+  --animate-blink: blink 1.5s step-end infinite;
+
+  @keyframes glowGreen {
+    0% { box-shadow: 0 0 5px rgba(16, 185, 129, 0.2), 0 0 10px rgba(16, 185, 129, 0.05); }
+    100% { box-shadow: 0 0 15px rgba(16, 185, 129, 0.5), 0 0 25px rgba(16, 185, 129, 0.2); }
+  }
+  @keyframes glowBlue {
+    0% { box-shadow: 0 0 5px rgba(6, 182, 212, 0.2), 0 0 10px rgba(6, 182, 212, 0.05); }
+    100% { box-shadow: 0 0 15px rgba(6, 182, 212, 0.5), 0 0 25px rgba(6, 182, 212, 0.2); }
+  }
+  @keyframes scanline {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+  }
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-cyber-bg text-cyber-text font-sans antialiased overflow-x-hidden select-none;
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.03) 0, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(139, 92, 246, 0.03) 0, transparent 50%),
+      linear-gradient(rgba(10, 11, 13, 0.6) 0%, rgba(10, 11, 13, 0.6) 100%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cpath d='M10 10H90V90H10Z' fill='none' stroke='rgba(255,255,255,0.015)' stroke-width='1'/%3E%3C/svg%3E");
+  }
+
+  /* Custom Scrollbar for Sci-fi Terminal feel */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-cyber-bg border-l border-cyber-border;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-cyber-border rounded hover:bg-cyber-muted transition-colors;
+    box-shadow: inset 0 0 2px rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* Glassmorphism Panel styles */
+.glass-panel {
+  @apply bg-cyber-card/75 border border-cyber-border/70 backdrop-blur-md rounded-xl shadow-lg shadow-black/40 overflow-hidden relative;
+}
+
+.glass-panel-glow-green {
+  @apply bg-cyber-card/75 border border-cyber-border/70 backdrop-blur-md rounded-xl shadow-lg shadow-black/40 overflow-hidden relative;
+  animation: glowGreen 3s ease-in-out infinite alternate;
+}
+
+.glass-panel-glow-blue {
+  @apply bg-cyber-card/75 border border-cyber-border/70 backdrop-blur-md rounded-xl shadow-lg shadow-black/40 overflow-hidden relative;
+  animation: glowBlue 3s ease-in-out infinite alternate;
+}
+
+/* Neon Text glow effects */
+.text-glow-green {
+  text-shadow: 0 0 8px rgba(16, 185, 129, 0.6), 0 0 20px rgba(16, 185, 129, 0.3);
+}
+
+.text-glow-blue {
+  text-shadow: 0 0 8px rgba(6, 182, 212, 0.6), 0 0 20px rgba(6, 182, 212, 0.3);
+}
+
+.text-glow-purple {
+  text-shadow: 0 0 8px rgba(139, 92, 246, 0.6), 0 0 20px rgba(139, 92, 246, 0.3);
+}
+
+.text-glow-orange {
+  text-shadow: 0 0 8px rgba(245, 158, 11, 0.6), 0 0 20px rgba(245, 158, 11, 0.3);
+}
+
+/* Timeline grid lines */
+.timeline-grid {
+  background-size: 40px 100%;
+  background-image: linear-gradient(to right, rgba(31, 36, 48, 0.4) 1px, transparent 1px);
+}
+
+/* CRT Screen Effect overlay */
+.crt-overlay::before {
+  content: " ";
+  display: block;
+  position: fixed;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+  z-index: 9999;
+  background-size: 100% 3px, 3px 100%;
+  pointer-events: none;
+}
+
+.crt-scanline {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 5px;
+  background: rgba(16, 185, 129, 0.05);
+  @apply pointer-events-none z-50;
+  animation: scanline 12s linear infinite;
+}
+
+/* React Flow custom node styles */
+.react-flow__node {
+  @apply !border-0 !bg-transparent !p-0 !m-0;
+}
+
+.react-flow__handle {
+  @apply !w-2 !h-2 !rounded-full !border !border-cyber-border !bg-cyber-bg;
+}
+
+.react-flow__handle-right {
+  @apply !-right-1;
+}
+
+.react-flow__handle-left {
+  @apply !-left-1;
+}
+
+.react-flow__edge-path {
+  stroke: rgba(98, 110, 140, 0.4) !important;
+  stroke-width: 2px !important;
+}
+
+.react-flow__edge.active .react-flow__edge-path {
+  stroke: rgba(16, 185, 129, 0.8) !important;
+  stroke-width: 3px !important;
+  stroke-dasharray: 5;
+  animation: dash 1s linear infinite;
+}
+
+.react-flow__edge.critical .react-flow__edge-path {
+  stroke: rgba(139, 92, 246, 0.8) !important;
+  stroke-width: 3px !important;
+}
+
+.react-flow__edge.completed .react-flow__edge-path {
+  stroke: rgba(6, 182, 212, 0.8) !important;
+  stroke-width: 2px !important;
+}
+
+@keyframes dash {
+  from {
+    stroke-dashoffset: 10;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
